@@ -18,7 +18,11 @@ jobs:
         with:
           gradle-version: '8.9'
       - name: Unzip project
-        run: unzip -o "$(ls *.zip | head -n 1)"
+        run: |
+          ZIP=$(ls DristiApp-*.zip 2>/dev/null | sort -V | tail -n 1)
+          if [ -z "$ZIP" ]; then ZIP=$(ls *.zip | head -n 1); fi
+          echo "Using $ZIP"
+          unzip -o "$ZIP"
       - name: Build
         working-directory: Dristi
         run: gradle assembleDebug --no-daemon
